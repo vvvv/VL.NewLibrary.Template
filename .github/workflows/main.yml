@@ -14,6 +14,10 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    # id-token lets the job get a short-lived nuget.org key (Trusted Publishing).
+    permissions:
+      id-token: write
+      contents: read
     steps:
     - name: Git Checkout
       uses: actions/checkout@master
@@ -28,7 +32,7 @@ jobs:
       uses: nuget/setup-nuget@v4.0
 
     - name: Publish VL Nuget
-      uses: vvvv/PublishVLNuget@1.0.47
+      uses: vvvv/PublishVLNuget@1.1.0
       with:
         csproj: src\VL.NewLibrary.Template.csproj
         nuspec: deployment\VL.NewLibrary.Template.nuspec
@@ -37,5 +41,6 @@ jobs:
         icon-src: https://raw.githubusercontent.com/vvvv/PublicContent/master/nugeticon.png
         icon-dst: ./deployment/nugeticon.png
         
-        # Provide the nuget key. See: https://thegraybook.vvvv.org/reference/extending/publishing.html#getting-a-nugetorg-api-key
-        nuget-key: ${{ secrets.NUGET_KEY }}
+        # The nuget.org profile name for Trusted Publishing. Add it as the secret NUGET_USER.
+        # See: https://github.com/vvvv/PublishVLNuget#trusted-publishing
+        nuget-user: ${{ secrets.NUGET_USER }}
