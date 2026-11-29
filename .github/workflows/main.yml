@@ -43,4 +43,5 @@ jobs:
         
         # The nuget.org profile name for Trusted Publishing. Add it as the secret NUGET_USER.
         # See: https://github.com/vvvv/PublishVLNuget#trusted-publishing
+        # See also: https://thegraybook.vvvv.org/reference/extending/publishing.html#getting-a-nugetorg-api-key
         nuget-user: ${{ secrets.NUGET_USER }}
